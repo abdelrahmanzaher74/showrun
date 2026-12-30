@@ -60,9 +60,12 @@ def fill(number, text, erase=0):
 
 
 def sign_and_install():
-    tools = sorted(glob.glob(os.path.join(os.environ["ANDROID_HOME"], "build-tools", "*", "apksigner")))[-1]
-    subprocess.run([tools, "sign", "--ks", os.path.expanduser("~/.android/debug.keystore"), "--ks-pass", "pass:android",
-                    "--out", "release.apk", "app/build/outputs/apk/release/app-release-unsigned.apk"], check=True)
+    apksigner = sorted(glob.glob(os.path.join(os.environ["ANDROID_HOME"], "build-tools", "*", "apksigner")))[-1]
+    # A key that exists only for this run. Without one, Android refuses to install the app
+    subprocess.run(["keytool", "-genkeypair", "-keystore", "try.jks", "-storepass", password, "-alias", "try",
+                    "-keyalg", "RSA", "-keysize", "2048", "-dname", "CN=try"], check=True)
+    subprocess.run([apksigner, "sign", "--ks", "try.jks", "--ks-pass", f"pass:{password}", "--out", "release.apk",
+                    "app/build/outputs/apk/release/app-release-unsigned.apk"], check=True)
     adb("uninstall", APP, check=False)
     adb("install", "release.apk")
 
