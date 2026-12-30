@@ -6,3 +6,4 @@ fakerouter/build/install/fakerouter/bin/fakerouter 2222 "$password" < /dev/null 
 trap "kill $!" EXIT # a program left behind would keep the job open
 timeout 30 bash -c 'until (echo > /dev/tcp/127.0.0.1/2222) 2>/dev/null; do sleep 0.5; done'
 ./gradlew :app:connectedDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.routerPassword=$password"
+python3 .github/try-release.py "$password"
