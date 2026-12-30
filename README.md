@@ -6,7 +6,7 @@ ShowRun only reads. It never changes a router: you copy the fix and paste it you
 
 ![Four ShowRun screens](docs/screens.png)
 
-[**Download the APK**](https://github.com/abdelrahmanzaher74/showrun/releases/latest) (Android 8 or later)
+[**Download the APK**](https://github.com/abdelrahmanzaher74/showrun/releases/latest) (Android 8 or later) · [**Watch the video**](https://abdelrahmanzaher74.github.io/showrun/) (80 seconds)
 
 ## Try it without a router
 
@@ -67,14 +67,14 @@ To try SSH without a router, start the practice router on your computer, then ad
 
 ## Tested on real IOS
 
-The SSH part was tried on two routers in GNS3, before the rest of the app was written:
+The code that the app uses for SSH read two routers running real IOS images in Dynamips, the emulator that GNS3 uses:
 
 | Router | What it offers for key exchange | Modern settings | With old encryption allowed |
 | --- | --- | --- | --- |
 | 3725, IOS 12.4(15)T14 | `diffie-hellman-group1-sha1` | refused | read |
 | 7206VXR, IOS 15.3(3)XB12 | `group-exchange-sha1`, `group14-sha1`, `group1-sha1` | refused | read |
 
-IOS itself is not in this repository, because it belongs to Cisco. Instead, `fakerouter` offers the same old algorithms and answers with text from these routers, so the whole path is tested on every push: a wrong password, a changed key, an enable password, old encryption, and no answer. The tests also run on Android 8 and Android 16 emulators, for the parts that exist only on a phone, such as the Keystore.
+IOS itself is not in this repository, because it belongs to Cisco. Instead, `fakerouter` offers the same old algorithms and answers with text from these routers, so the whole path is tested on every push: a wrong password, a changed key, an enable password, old encryption, and no answer. The tests also run on Android 8 and Android 16 emulators, for the parts that exist only on a phone, such as the Keystore. There, a [script](.github/try-release.py) also installs the shrunken release build, adds an old router and reads it, because shrinking can remove code that the other tests never miss.
 
 ## Limits
 
