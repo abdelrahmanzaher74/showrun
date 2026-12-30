@@ -5,6 +5,7 @@ permissions:
 jobs:
   computer:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
@@ -23,6 +24,7 @@ jobs:
             core/build/reports
   phone:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
