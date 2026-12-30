@@ -1,0 +1,4 @@
+MEDIUM	global	No enable secret is set	enable secret <password>
+LOW	line con 0	An idle session never closes	exec-timeout 10 0
+LOW	global	No time server, so log times cannot be trusted	ntp server <address>
+LOW	global	Logs are not sent to a server	logging host <address>

@@ -1,0 +1,6 @@
+MEDIUM	global	No enable secret is set	enable secret <password>
+MEDIUM	line vty 0 4	Any address may try to log in	access-class <acl> in
+LOW	global	Other passwords show as plain text in the config	service password-encryption
+LOW	line con 0	An idle session never closes	exec-timeout 10 0
+LOW	global	No time server, so log times cannot be trusted	ntp server <address>
+LOW	global	Logs are not sent to a server	logging host <address>

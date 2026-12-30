@@ -1,0 +1,18 @@
+HIGH	global	'enable password' is readable or easy to reverse	no enable password, then: enable secret <password>
+HIGH	username admin	The password is stored in a readable or reversible form	username admin secret <password>
+HIGH	line vty 0 4	Telnet is allowed, and it sends passwords as plain text	transport input ssh
+HIGH	line vty 0 4	Anyone can log in without a password	login local
+HIGH	SNMP	The well-known community 'public' is in use	Use SNMPv3, or another name with an ACL
+HIGH	SNMP	A community can change the config	Use RO, or SNMPv3
+HIGH	crypto isakmp policy 10	Weak settings: encryption des (default), group 1 (default)	encryption aes 256, hash sha256, group 14
+HIGH	transform-set OLD	Weak settings: esp-3des, esp-md5-hmac	esp-aes 256 esp-sha256-hmac
+MEDIUM	line vty 0 4	Any address may try to log in	access-class <acl> in
+MEDIUM	global	SSH version 1 may still be accepted	ip ssh version 2
+MEDIUM	global	The web page of the router uses plain HTTP	no ip http server
+MEDIUM	SNMP	A community has no access list	snmp-server community <name> RO <acl>
+MEDIUM	SNMP	A community has no access list	snmp-server community <name> RO <acl>
+MEDIUM	router ospf 1	Any router on the link can join and send routes	ip ospf authentication message-digest
+LOW	global	Other passwords show as plain text in the config	service password-encryption
+LOW	line con 0	An idle session never closes	exec-timeout 10 0
+LOW	global	No time server, so log times cannot be trusted	ntp server <address>
+LOW	global	Logs are not sent to a server	logging host <address>

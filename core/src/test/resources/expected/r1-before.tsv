@@ -1,0 +1,11 @@
+HIGH	line vty 0 4	Telnet is allowed, and it sends passwords as plain text	transport input ssh
+HIGH	SNMP	The well-known community 'public' is in use	Use SNMPv3, or another name with an ACL
+MEDIUM	global	No enable secret is set	enable secret <password>
+MEDIUM	line vty 0 4	Any address may try to log in	access-class <acl> in
+MEDIUM	global	SSH version 1 may still be accepted	ip ssh version 2
+MEDIUM	global	The web page of the router uses plain HTTP	no ip http server
+MEDIUM	SNMP	A community has no access list	snmp-server community <name> RO <acl>
+LOW	global	Other passwords show as plain text in the config	service password-encryption
+LOW	line con 0	An idle session never closes	exec-timeout 10 0
+LOW	global	No time server, so log times cannot be trusted	ntp server <address>
+LOW	global	Logs are not sent to a server	logging host <address>

@@ -1,0 +1,4 @@
+Interface                  IP-Address      OK? Method Status                Protocol
+FastEthernet0/0            192.168.18.40   YES NVRAM  up                    up      
+FastEthernet1/0            10.0.14.1       YES NVRAM  up                    up      
+FastEthernet1/1            unassigned      YES NVRAM  administratively down down    
